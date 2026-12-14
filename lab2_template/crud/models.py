@@ -24,6 +24,35 @@ class Instructor(User):
                "Is full time: " + str(self.full_time) + ", " + \
                "Total Learners: " + str(self.total_learners)
 
+# Learner model
+class Learner(User):
+    STUDENT = 'student'
+    DEVELOPER = 'developer'
+    DATA_SCIENTIST = 'data_scientist'
+    DATABASE_ADMIN = 'dba'
+    OCCUPATION_CHOICES = [
+        (STUDENT, 'Student'),
+        (DEVELOPER, 'Developer'),
+        (DATA_SCIENTIST, 'Data Scientist'),
+        (DATABASE_ADMIN, 'Database Admin')
+    ]
+    occupation = models.CharField(
+        null=False,
+        max_length=20,
+        choices=OCCUPATION_CHOICES,
+        default=STUDENT
+    )
+    social_link = models.URLField(max_length=200)
+    
+    ##<HINT> Create a __str__ method returning a string presentation
+    def __str__(self):
+        return "First name: " + self.first_name + ", " + \
+               "Last name: " + self.last_name + ", " + \
+               "DOB: " + str(self.dob) + ", " + \
+               "Occupation: " + self.occupation + ", " + \
+               "Social Link: " + self.social_link
+
+
 # Course model
 class Course(models.Model):
     name = models.CharField(null=False, max_length=100, default='online course')
